@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Frete</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-labelledby="titulo">
+        <p class="eyebrow">Aula de testes</p>
+        <h1 id="titulo">Calculadora de Frete</h1>
+        <p class="subtitle">Simule diferentes regioes, pesos e tipos de entrega para validar regras de negocio na pratica.</p>
+      </section>
+
+      <section class="workspace" aria-label="Calculadora">
+        <form class="panel form-panel" data-form>
+          <div class="field">
+            <label for="peso">Peso em kg</label>
+            <input id="peso" data-peso type="number" min="0.1" step="0.1" value="5" required />
+          </div>
+
+          <div class="field">
+            <label for="regiao">Regiao</label>
+            <select id="regiao" data-regiao required></select>
+          </div>
+
+          <fieldset class="field delivery-options">
+            <legend>Tipo de entrega</legend>
+            <label>
+              <input type="radio" name="tipoEntrega" value="normal" checked />
+              <span>Normal</span>
+            </label>
+            <label>
+              <input type="radio" name="tipoEntrega" value="expressa" />
+              <span>Expressa</span>
+            </label>
+          </fieldset>
+
+          <p class="error" data-erro hidden></p>
+
+          <button type="submit">Calcular frete</button>
+        </form>
+
+        <aside class="panel result-panel" aria-live="polite">
+          <p class="result-label">Valor final</p>
+          <strong class="result-value" data-resultado>R$ 0,00</strong>
+          <p class="scenario" data-cenario>Preencha os dados para simular o frete</p>
+
+          <dl class="breakdown">
+            <div>
+              <dt>Base por regiao</dt>
+              <dd data-detalhe-base>R$ 0,00</dd>
+            </div>
+            <div>
+              <dt>Adicional por peso</dt>
+              <dd data-detalhe-peso>R$ 0,00</dd>
+            </div>
+            <div>
+              <dt>Adicional expresso</dt>
+              <dd data-detalhe-expresso>R$ 0,00</dd>
+            </div>
+            <div class="total-row">
+              <dt>Total</dt>
+              <dd data-detalhe-total>R$ 0,00</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="test-guide" aria-labelledby="testes">
+        <h2 id="testes">Ideias de testes manuais</h2>
+        <div class="test-grid">
+          <article>
+            <h3>Regiao</h3>
+            <p>Sul e Sudeste devem iniciar em R$ 10,00; Centro-Oeste em R$ 15,00; Norte e Nordeste em R$ 20,00.</p>
+          </article>
+          <article>
+            <h3>Peso</h3>
+            <p>Ate 5 kg nao soma adicional. Acima disso, cada kg excedente soma R$ 2,00.</p>
+          </article>
+          <article>
+            <h3>Entrega</h3>
+            <p>Entrega expressa aplica 50% sobre o subtotal de regiao mais peso.</p>
+          </article>
+          <article>
+            <h3>Validacao</h3>
+            <p>Peso zero, negativo ou vazio deve exibir mensagem de erro e nao calcular frete.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
