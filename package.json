@@ -1,0 +1,13 @@
+{
+  "name": "calculo-de-frete",
+  "version": "1.0.0",
+  "description": "Aplicacao didatica para calculo de frete e pratica de testes.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
